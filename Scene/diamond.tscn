@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cbfd6s02xdd8y" path="res://Scripts/diamond.gd" id="1_r2rbl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eby0h"]
-radius = 15.0
+radius = 23.0
 
 [node name="Diamond" type="Area2D" unique_id=1700755909]
 script = ExtResource("1_r2rbl")
@@ -13,6 +13,7 @@ metadata/_edit_group_ = true
 shape = SubResource("CircleShape2D_eby0h")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1866824557]
+scale = Vector2(1.5, 1.5)
 color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 polygon = PackedVector2Array(15, 0, 0, -15, -15, 0, 0, 15)
 

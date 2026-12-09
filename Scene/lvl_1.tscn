@@ -4,19 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://f0skhivho761" path="res://Scene/ball.tscn" id="1_pll4j"]
 [ext_resource type="PackedScene" uid="uid://dlc3m1ymhcuw7" path="res://Scene/star.tscn" id="2_a6i31"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qv7cy"]
-size = Vector2(608, 536)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
 
 [node name="Lvl1" type="Node2D" unique_id=95738678]
 script = ExtResource("1_a6i31")
-
-[node name="ShowText" type="Area2D" parent="." unique_id=690643048]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ShowText" unique_id=748667404]
-position = Vector2(-48, 76)
-shape = SubResource("RectangleShape2D_qv7cy")
 
 [node name="Ball" parent="." unique_id=2074899867 instance=ExtResource("1_pll4j")]
 position = Vector2(-560, 232)
@@ -169,5 +160,4 @@ shape = SubResource("RectangleShape2D_eby0h")
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("2_a6i31")]
 position = Vector2(304, -152)
-
-[connection signal="body_entered" from="ShowText" to="." method="_on_show_text_body_entered"]
+NxtLvl = "uid://bh16gwiggei87"

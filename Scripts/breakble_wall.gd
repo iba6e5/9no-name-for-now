@@ -10,7 +10,8 @@ func WallUpdate():
 	$Line2D.clear_points()
 	var y = -WallSize.y / 2 + 22
 	var x = 8
-	
+
+
 	$Line2D.add_point(Vector2(0, -WallSize.y / 2))
 	
 	while y < WallSize.y / 2 - 6:

@@ -24,27 +24,34 @@ func  _draw():
 
 func _input(event: InputEvent) -> void:
 	
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	
+	
+	if event.is_action_pressed("LC"):
+		if LeftShots > 0:
+			draging = true
+			DragStart = get_global_mouse_position()
 		
-		if event.is_pressed():
-			if LeftShots > 0:
-				draging = true
-				DragStart = get_global_mouse_position()
+	elif event.is_action_released("LC") and draging == true:
+		draging = false 
+		AimLine.clear_points()
 		
-		elif draging == true:
-			draging = false 
-			AimLine.clear_points()
-			var DragEnd = get_global_mouse_position()
-			var pull: Vector2 = (DragStart - DragEnd) * ScalePower
-			if pull.length() > 10:
-				velocity = pull.limit_length(MaxPower)
-				if Power11 == true and velocity.length() >= 875:
-					Shot11 = true
-					PowerOff()
-				else:
-					Shot11 = false
-					queue_redraw()
-				LeftShots -= 1
+		var DragEnd = get_global_mouse_position()
+		var pull: Vector2 = (DragStart - DragEnd) * ScalePower
+		
+		if pull.length() > 10:
+			velocity = pull.limit_length(MaxPower)
+			
+			if Power11 == true and velocity.length() >= 875:
+				Shot11 = true
+				PowerOff()
+			
+			else:
+				Shot11 = false
+				queue_redraw()
+			LeftShots -= 1
+	
+	if event.is_action_pressed("Restart"):
+		get_tree().reload_current_scene()
 
 func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta
