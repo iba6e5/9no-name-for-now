@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://bh16gwiggei87"]
 
 [ext_resource type="PackedScene" uid="uid://f0skhivho761" path="res://Scene/ball.tscn" id="1_k888d"]
+[ext_resource type="Script" uid="uid://b1qgweb6y0wx3" path="res://Scripts/lvl_2.gd" id="1_rh2xb"]
 [ext_resource type="PackedScene" uid="uid://fel3nq23e461" path="res://Scene/breakble_wall.tscn" id="1_t48a5"]
 [ext_resource type="PackedScene" uid="uid://vdlexhge156r" path="res://Scene/diamond.tscn" id="2_0t4np"]
 [ext_resource type="PackedScene" uid="uid://dlc3m1ymhcuw7" path="res://Scene/star.tscn" id="4_rh2xb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6trk1"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+size = Vector2(187, 341)
+
 [node name="Lvl2" type="Node2D" unique_id=1475842997]
+script = ExtResource("1_rh2xb")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1468067603]
 
@@ -77,42 +82,57 @@ color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Borders/Wall4" unique_id=2098623901]
 shape = SubResource("RectangleShape2D_6trk1")
 
-[node name="Wall2" type="StaticBody2D" parent="Walls" unique_id=908699362]
-position = Vector2(119.00001, 191)
+[node name="Wall7" type="StaticBody2D" parent="Walls" unique_id=1459914776]
+position = Vector2(-354, 186)
 rotation = 1.5707964
-scale = Vector2(1, 7)
+scale = Vector2(1, 3)
 metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="Walls/Wall2" unique_id=919449151]
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall7" unique_id=1313546709]
 offset_left = -10.0
 offset_top = -10.0
 offset_right = 10.0
 offset_bottom = 10.0
 color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2" unique_id=742985700]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall7" unique_id=9922344]
 shape = SubResource("RectangleShape2D_6trk1")
 
-[node name="Wall7" type="StaticBody2D" parent="Walls" unique_id=1174344238]
-position = Vector2(-113.99999, 98)
+[node name="Wall9" type="StaticBody2D" parent="Walls" unique_id=1461554210]
+position = Vector2(-577, 47)
 rotation = 1.5707964
-scale = Vector2(1, 7)
+scale = Vector2(1, 5)
 metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="Walls/Wall7" unique_id=1384074487]
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall9" unique_id=793103304]
 offset_left = -10.0
 offset_top = -10.0
 offset_right = 10.0
 offset_bottom = 10.0
 color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall7" unique_id=542684586]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall9" unique_id=1930501034]
+shape = SubResource("RectangleShape2D_6trk1")
+
+[node name="Wall8" type="StaticBody2D" parent="Walls" unique_id=537676751]
+position = Vector2(-318, 149)
+scale = Vector2(1, 20)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall8" unique_id=1789064779]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall8" unique_id=1171202405]
 shape = SubResource("RectangleShape2D_6trk1")
 
 [node name="Wall5" type="StaticBody2D" parent="Walls" unique_id=543505481]
-position = Vector2(109, -9)
+position = Vector2(-318, -9)
 rotation = 1.5707964
-scale = Vector2(1, 7)
+scale = Vector2(1, 10)
 metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Walls/Wall5" unique_id=571827930]
@@ -125,62 +145,89 @@ color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall5" unique_id=333170750]
 shape = SubResource("RectangleShape2D_6trk1")
 
-[node name="Wall6" type="StaticBody2D" parent="Walls" unique_id=152220177]
-position = Vector2(249, -9)
-rotation = 1.5707964
-scale = Vector2(1, 7)
-metadata/_edit_group_ = true
+[node name="Ball" parent="." unique_id=2074899867 instance=ExtResource("1_k888d")]
+position = Vector2(-504, 264)
 
-[node name="ColorRect" type="ColorRect" parent="Walls/Wall6" unique_id=1608812778]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+[node name="Star" parent="." unique_id=1824288321 instance=ExtResource("4_rh2xb")]
+position = Vector2(552, 90)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall6" unique_id=289596903]
-shape = SubResource("RectangleShape2D_6trk1")
+[node name="VisToggel" type="Area2D" parent="." unique_id=1703207340]
 
-[node name="Wall3" type="StaticBody2D" parent="Walls" unique_id=1963172951]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisToggel" unique_id=1376459550]
+position = Vector2(-303.5, -178.5)
+shape = SubResource("RectangleShape2D_eby0h")
+
+[node name="UnvisibleThings" type="Node2D" parent="." unique_id=1392724078]
+position = Vector2(480, 0)
+
+[node name="BreakbleWall" parent="UnvisibleThings" unique_id=530737192 instance=ExtResource("1_t48a5")]
+position = Vector2(339, 96)
+WallSize = Vector2(40, 170)
+
+[node name="Wall3" type="StaticBody2D" parent="UnvisibleThings" unique_id=1963172951]
 position = Vector2(479, -4.0000005)
 rotation = 1.5707964
 scale = Vector2(1.5, 16)
 metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="Walls/Wall3" unique_id=1156449441]
+[node name="ColorRect" type="ColorRect" parent="UnvisibleThings/Wall3" unique_id=1156449441]
 offset_left = -10.0
 offset_top = -10.0
 offset_right = 10.0
 offset_bottom = 10.0
 color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall3" unique_id=1939548390]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnvisibleThings/Wall3" unique_id=1939548390]
 shape = SubResource("RectangleShape2D_6trk1")
 
-[node name="Wall4" type="StaticBody2D" parent="Walls" unique_id=1929139088]
+[node name="Wall6" type="StaticBody2D" parent="UnvisibleThings" unique_id=152220177]
+position = Vector2(249, -9)
+rotation = 1.5707964
+scale = Vector2(1, 7)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="UnvisibleThings/Wall6" unique_id=1608812778]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnvisibleThings/Wall6" unique_id=289596903]
+shape = SubResource("RectangleShape2D_6trk1")
+
+[node name="Wall2" type="StaticBody2D" parent="UnvisibleThings" unique_id=908699362]
+position = Vector2(119.00001, 191)
+rotation = 1.5707964
+scale = Vector2(1, 7)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="UnvisibleThings/Wall2" unique_id=919449151]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnvisibleThings/Wall2" unique_id=742985700]
+shape = SubResource("RectangleShape2D_6trk1")
+
+[node name="Wall4" type="StaticBody2D" parent="UnvisibleThings" unique_id=1929139088]
 position = Vector2(489, 281)
 scale = Vector2(17, 10)
 metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="Walls/Wall4" unique_id=684680451]
+[node name="ColorRect" type="ColorRect" parent="UnvisibleThings/Wall4" unique_id=684680451]
 offset_left = -10.0
 offset_top = -10.0
 offset_right = 10.0
 offset_bottom = 10.0
 color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall4" unique_id=137907987]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnvisibleThings/Wall4" unique_id=137907987]
 shape = SubResource("RectangleShape2D_6trk1")
 
-[node name="BreakbleWall" parent="Walls" unique_id=530737192 instance=ExtResource("1_t48a5")]
-position = Vector2(339, 96)
-WallSize = Vector2(40, 170)
-
-[node name="Ball" parent="." unique_id=2074899867 instance=ExtResource("1_k888d")]
-position = Vector2(-504, 264)
-
-[node name="Diamond" parent="." unique_id=1700755909 instance=ExtResource("2_0t4np")]
+[node name="Diamond" parent="UnvisibleThings" unique_id=1700755909 instance=ExtResource("2_0t4np")]
 position = Vector2(512, -64)
 
-[node name="Star" parent="." unique_id=1824288321 instance=ExtResource("4_rh2xb")]
-position = Vector2(552, 90)
+[connection signal="body_entered" from="VisToggel" to="." method="_on_vis_toggel_body_entered"]
