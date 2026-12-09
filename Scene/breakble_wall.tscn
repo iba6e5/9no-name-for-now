@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://fel3nq23e461"]
+
+[ext_resource type="Script" uid="uid://cosjkkpq4cma1" path="res://Scripts/breakble_wall.gd" id="1_q64sr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+resource_local_to_scene = true
+size = Vector2(40, 40)
+
+[node name="BreakbleWall" type="StaticBody2D" unique_id=530737192 groups=["BreakbleWall"]]
+script = ExtResource("1_q64sr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1553509483]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2046244859]
+points = PackedVector2Array(2, 15, -5, 5, 5, -5, -2, -15)
+width = 2.0
+default_color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1441418352]
+shape = SubResource("RectangleShape2D_eby0h")

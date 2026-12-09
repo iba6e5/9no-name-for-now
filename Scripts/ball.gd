@@ -1,0 +1,120 @@
+extends CharacterBody2D
+
+
+var pos = Vector2.ZERO
+var radius = 16
+var fric = 200
+var gravity = 1400
+var ValBounce = 0.56
+
+var draging = false
+var DragStart: Vector2
+var LeftShots: int
+var MaxPower = 700
+var ScalePower = 5
+var Power11 = false
+var Shot11 = false
+
+@onready var AimLine: Line2D = $AimLine
+
+func  _draw():
+	draw_circle(pos,radius,Color("d2d2d2"))
+	if Power11 == true:
+		draw_arc(pos, radius + 6, 0, TAU, 24, Color("d2d2d2"), 5.0)
+
+func _input(event: InputEvent) -> void:
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		
+		if event.is_pressed():
+			if LeftShots > 0:
+				draging = true
+				DragStart = get_global_mouse_position()
+		
+		elif draging == true:
+			draging = false 
+			AimLine.clear_points()
+			var DragEnd = get_global_mouse_position()
+			var pull: Vector2 = (DragStart - DragEnd) * ScalePower
+			if pull.length() > 10:
+				velocity = pull.limit_length(MaxPower)
+				if Power11 == true and velocity.length() >= 875:
+					Shot11 = true
+					PowerOff()
+				else:
+					Shot11 = false
+					queue_redraw()
+				LeftShots -= 1
+
+func _physics_process(delta: float) -> void:
+	velocity.y += gravity * delta
+	
+	var collision = move_and_collide(velocity * delta)
+	
+	
+	if collision:
+		var BodyHit: Node2D = collision.get_collider()
+		var normal = collision.get_normal()
+		
+		if BodyHit.is_in_group("BreakbleWall") and Shot11 == true:
+			BodyHit.queue_free()
+			PowerOff()
+			Shot11 = false
+			queue_redraw()
+			
+		if normal.y < -0.5 and velocity.y <= 50:
+			velocity.y = 0
+			velocity.x = move_toward(velocity.x, 0 , fric * delta)
+			move_and_collide(collision.get_remainder().slide(normal))
+			
+			if velocity == Vector2.ZERO:
+				LeftShots = 2
+				Shot11 = false
+				queue_redraw()
+		
+		
+		else:
+			velocity = velocity.bounce(normal) * ValBounce
+	
+	var cam = get_viewport().get_camera_2d()
+	
+	if draging == true:
+		var DragEnd = get_global_mouse_position()
+		var pull = (DragStart - DragEnd) * ScalePower
+		var aim = pull.limit_length(MaxPower)
+		var SimPos = Vector2.ZERO
+		var SimVel = aim
+		var step = 0.02
+		
+		
+		AimLine.clear_points()
+		
+		if Power11 == true and aim.length() >= 875:
+			AimLine.position = Vector2(randf_range(-3,3), randf_range(-3,3))
+			$AimLine.width = 10
+			cam.offset = Vector2(randf_range(-2 , 2), randf_range(-2 , 2))
+			cam.zoom = cam.zoom.lerp(Vector2(1.04, 1.04), 5 * delta)
+		else:
+			AimLine.position = Vector2.ZERO
+			AimLine.width = 8
+			cam.offset = Vector2.ZERO
+			cam.zoom = cam.zoom.lerp(Vector2(1.0,1.0), 8 * delta )
+		
+		for i in range(15):
+			AimLine.add_point(SimPos)
+			SimVel.y += gravity * step
+			SimPos += SimVel * step
+		
+	else:
+		cam.offset = Vector2.ZERO
+		cam.zoom = cam.zoom.lerp(Vector2(1.0,1.0), 8 * delta )
+
+func PowerActive():
+	Power11 = true
+	MaxPower = 1000
+	queue_redraw()
+
+func PowerOff():
+	Power11 = false
+	MaxPower = 700
+	queue_redraw()
