@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://lj2nbx3e56di"]
+
+[ext_resource type="Script" uid="uid://dabmgiy5owin7" path="res://Scripts/Door.gd" id="1_cu365"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+resource_local_to_scene = true
+
+[node name="Door" type="AnimatableBody2D" unique_id=767966415]
+script = ExtResource("1_cu365")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1175659959]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1840140233]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=111020632]
+shape = SubResource("RectangleShape2D_eby0h")

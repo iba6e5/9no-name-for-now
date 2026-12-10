@@ -8,7 +8,6 @@ var gravity = 1400
 var ValBounce = 0.56
 
 var draging = false
-var DragStart: Vector2
 var LeftShots: int
 var MaxPower = 700
 var ScalePower = 5
@@ -17,6 +16,8 @@ var Shot11 = false
 
 @onready var AimLine: Line2D = $AimLine
 
+var CursorPos = Vector2.ZERO
+var DragingOffest = Vector2.ZERO
 func  _draw():
 	draw_circle(pos,radius,Color("d2d2d2"))
 	if Power11 == true:
@@ -24,19 +25,20 @@ func  _draw():
 
 func _input(event: InputEvent) -> void:
 	
-	
-	
 	if event.is_action_pressed("LC"):
 		if LeftShots > 0:
-			draging = true
-			DragStart = get_global_mouse_position()
+			draging = true 
+			DragingOffest = Vector2.ZERO
 		
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 	elif event.is_action_released("LC") and draging == true:
 		draging = false 
-		AimLine.clear_points()
 		
-		var DragEnd = get_global_mouse_position()
-		var pull: Vector2 = (DragStart - DragEnd) * ScalePower
+		AimLine.clear_points()
+		$CursorUI.BackAnimation()
+		var pull: Vector2 = -DragingOffest * ScalePower
 		
 		if pull.length() > 10:
 			velocity = pull.limit_length(MaxPower)
@@ -52,12 +54,25 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("Restart"):
 		get_tree().reload_current_scene()
-
+	
+	if event.is_action_pressed("Pause"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	if event is InputEventMouseMotion:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			if draging == true:
+				DragingOffest += event.relative
+			if draging == false:
+				CursorPos += event.relative
+				CursorPos.x = clamp(CursorPos.x , -640 , 640)
+				CursorPos.y = clamp(CursorPos.y , -360 , 360)
 func _physics_process(delta: float) -> void:
+	
 	velocity.y += gravity * delta
 	
 	var collision = move_and_collide(velocity * delta)
 	
+	$CursorUI.MainMousePos = CursorPos
 	
 	if collision:
 		var BodyHit: Node2D = collision.get_collider()
@@ -86,8 +101,7 @@ func _physics_process(delta: float) -> void:
 	var cam = get_viewport().get_camera_2d()
 	
 	if draging == true:
-		var DragEnd = get_global_mouse_position()
-		var pull = (DragStart - DragEnd) * ScalePower
+		var pull = -DragingOffest * ScalePower
 		var aim = pull.limit_length(MaxPower)
 		var SimPos = Vector2.ZERO
 		var SimVel = aim
@@ -112,6 +126,12 @@ func _physics_process(delta: float) -> void:
 			SimVel.y += gravity * step
 			SimPos += SimVel * step
 		
+		if $CursorUI.SnapTween != null:
+			$CursorUI.SnapTween.kill()
+		
+		$CursorUI.ShowBand = true
+		$CursorUI.SecMousePos = CursorPos + DragingOffest.limit_length(MaxPower / ScalePower)
+	
 	else:
 		cam.offset = Vector2.ZERO
 		cam.zoom = cam.zoom.lerp(Vector2(1.0,1.0), 8 * delta )

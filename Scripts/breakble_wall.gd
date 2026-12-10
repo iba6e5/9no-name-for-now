@@ -28,6 +28,6 @@ func WallUpdate():
 func _ready():
 	WallUpdate()
 
-func _physics_process(delta: float):
+func _physics_process(_delta: float):
 	if Engine.is_editor_hint():
 		WallUpdate()

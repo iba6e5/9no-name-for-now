@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://f0skhivho761"]
 
 [ext_resource type="Script" uid="uid://bos0y1cy8neq7" path="res://Scripts/ball.gd" id="1_c2f4g"]
+[ext_resource type="Script" uid="uid://cd16d2jf24dmk" path="res://Scripts/cursor_ui.gd" id="2_0auh2"]
+[ext_resource type="Shader" uid="uid://du1udir5o0rfn" path="res://Scripts/CursorUI.gdshader" id="2_85th8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eby0h"]
 radius = 14.0
 
 [sub_resource type="Curve" id="Curve_c2f4g"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.20224726), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0auh2"]
+shader = ExtResource("2_85th8")
+
+[sub_resource type="Curve" id="Curve_eby0h"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25842702), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Ball" type="CharacterBody2D" unique_id=2074899867 groups=["Ball"]]
@@ -21,3 +30,14 @@ width_curve = SubResource("Curve_c2f4g")
 default_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 joint_mode = 2
 begin_cap_mode = 2
+
+[node name="CursorUI" type="Node2D" parent="." unique_id=1335721925]
+top_level = true
+z_index = 200
+material = SubResource("ShaderMaterial_0auh2")
+script = ExtResource("2_0auh2")
+
+[node name="DragingLine" type="Line2D" parent="CursorUI" unique_id=1976620017]
+use_parent_material = true
+width_curve = SubResource("Curve_eby0h")
+default_color = Color(0.8235294, 0.8235294, 0.8235294, 1)

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://5rb8xe5pcmmu"]
+
+[ext_resource type="Script" uid="uid://c3xmj1hy40g3k" path="res://Scripts/lever.gd" id="1_dp7mf"]
+[ext_resource type="Script" uid="uid://5imv0fn14gad" path="res://Scripts/circle.gd" id="1_o5sqf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5sqf"]
+size = Vector2(160, 148)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eby0h"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+size = Vector2(12.443389, 58.295536)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dp7mf"]
+size = Vector2(15, 60)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eby0h"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qv7cy"]
+bg_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="Lever" type="Area2D" unique_id=72846865]
+script = ExtResource("1_dp7mf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1364817213]
+position = Vector2(-68, -2)
+shape = SubResource("RectangleShape2D_o5sqf")
+
+[node name="stick" type="Line2D" parent="." unique_id=325333883]
+rotation = 0.7853982
+points = PackedVector2Array(0, 0, -52.325905, 0)
+width = 12.0
+default_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="Circle" type="Node2D" parent="stick" unique_id=1877925042]
+position = Vector2(-52.325905, 1.4142151)
+rotation = -0.7853982
+script = ExtResource("1_o5sqf")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stick/Circle" unique_id=734993127]
+position = Vector2(-9, -3)
+shape = SubResource("CircleShape2D_eby0h")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="stick/Circle" unique_id=1257871192]
+position = Vector2(21.50909, 19.711878)
+rotation = 2.364921
+shape = SubResource("RectangleShape2D_eby0h")
+
+[node name="[E]" type="Label" parent="." unique_id=65447250]
+visible = false
+offset_left = -127.0
+offset_top = -84.0
+offset_right = -67.0
+offset_bottom = -14.0
+pivot_offset = Vector2(30, 35)
+theme_override_colors/font_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+theme_override_font_sizes/font_size = 35
+text = "[E]"
+horizontal_alignment = 1
+
+[node name="8a3ida" type="StaticBody2D" parent="." unique_id=666197271]
+
+[node name="ColorRect" type="ColorRect" parent="8a3ida" unique_id=151538834]
+offset_left = -7.5
+offset_top = -30.0
+offset_right = 7.5
+offset_bottom = 30.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="8a3ida" unique_id=40208985]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_dp7mf")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2049800619]
+visible = false
+offset_left = -110.0
+offset_top = -96.0
+offset_right = -88.0
+offset_bottom = -25.0
+theme_override_styles/background = SubResource("StyleBoxFlat_eby0h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qv7cy")
+max_value = 11.0
+fill_mode = 3
+show_percentage = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

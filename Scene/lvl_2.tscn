@@ -9,7 +9,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6trk1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
-size = Vector2(187, 341)
+size = Vector2(187, 700.5)
 
 [node name="Lvl2" type="Node2D" unique_id=1475842997]
 script = ExtResource("1_rh2xb")
@@ -150,11 +150,12 @@ position = Vector2(-504, 264)
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("4_rh2xb")]
 position = Vector2(552, 90)
+NxtLvl = "uid://n6waof80u5t2"
 
 [node name="VisToggel" type="Area2D" parent="." unique_id=1703207340]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisToggel" unique_id=1376459550]
-position = Vector2(-303.5, -178.5)
+position = Vector2(-223, -0.25)
 shape = SubResource("RectangleShape2D_eby0h")
 
 [node name="UnvisibleThings" type="Node2D" parent="." unique_id=1392724078]
