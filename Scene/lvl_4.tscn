@@ -15,6 +15,7 @@
 [node name="Lvl4" type="Node2D" unique_id=844328318]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=737021164]
+zoom = Vector2(2, 2)
 
 [node name="Walls" type="Node2D" parent="." unique_id=80518643]
 
@@ -324,6 +325,7 @@ position = Vector2(533, 297)
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("6_gvajb")]
 position = Vector2(100, 249)
+NxtLvl = "uid://dakg35haewn2n"
 
 [node name="Lever2" parent="." unique_id=332732703 instance=ExtResource("5_75ikb")]
 position = Vector2(-614, -253)

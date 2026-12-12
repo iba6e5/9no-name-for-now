@@ -38,3 +38,10 @@ func  _ready() -> void:
 func _physics_process(delta: float):
 	if Engine.is_editor_hint():
 		DoorUpdate()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Ball"):
+		create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(self, "position", Vector2(-1400,352), 10)
+		
+		$"../../Area2D".queue_free()

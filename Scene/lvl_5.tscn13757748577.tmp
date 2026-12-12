@@ -1,0 +1,324 @@
+[gd_scene format=3 uid="uid://dakg35haewn2n"]
+
+[ext_resource type="PackedScene" uid="uid://f0skhivho761" path="res://Scene/ball.tscn" id="1_2lmpd"]
+[ext_resource type="PackedScene" uid="uid://fel3nq23e461" path="res://Scene/breakble_wall.tscn" id="1_7uqeo"]
+[ext_resource type="Script" uid="uid://qhqarr6t4uo" path="res://Scripts/kill_area.gd" id="2_4geer"]
+[ext_resource type="PackedScene" uid="uid://lj2nbx3e56di" path="res://Scene/Door.tscn" id="2_brait"]
+[ext_resource type="PackedScene" uid="uid://b0pobfadggg67" path="res://Scene/weird_wall.tscn" id="3_24cag"]
+[ext_resource type="PackedScene" uid="uid://vdlexhge156r" path="res://Scene/diamond.tscn" id="3_kk363"]
+[ext_resource type="PackedScene" uid="uid://5rb8xe5pcmmu" path="res://Scene/lever.tscn" id="6_24cag"]
+[ext_resource type="PackedScene" uid="uid://dlc3m1ymhcuw7" path="res://Scene/star.tscn" id="8_g0ipg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iawv7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+size = Vector2(3684, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4geer"]
+size = Vector2(239, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qv7cy"]
+size = Vector2(177, 94)
+
+[node name="Lvl5" type="Node2D" unique_id=594322021]
+
+[node name="Walls" type="Node2D" parent="." unique_id=94574760]
+
+[node name="Borders" type="Node2D" parent="Walls" unique_id=108408678]
+
+[node name="Wall" type="StaticBody2D" parent="Walls/Borders" unique_id=964615929]
+position = Vector2(-1250, 0)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Borders/Wall" unique_id=1707648442]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Borders/Wall" unique_id=752553122]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall2" type="StaticBody2D" parent="Walls/Borders" unique_id=1159521095]
+position = Vector2(1250, 0)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Borders/Wall2" unique_id=190356510]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Borders/Wall2" unique_id=1044336493]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall3" type="StaticBody2D" parent="Walls/Borders" unique_id=1649969338]
+position = Vector2(0, -352)
+rotation = 1.5707964
+scale = Vector2(1, 124.275)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Borders/Wall3" unique_id=1130294692]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Borders/Wall3" unique_id=492950302]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall2" type="StaticBody2D" parent="Walls" unique_id=1864347648]
+position = Vector2(588, 261)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall2" unique_id=1635368717]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2" unique_id=757273717]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall3" type="StaticBody2D" parent="Walls" unique_id=1955398264]
+position = Vector2(200, -463)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall3" unique_id=1176349536]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall3" unique_id=2078853053]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall5" type="StaticBody2D" parent="Walls" unique_id=2101967580]
+position = Vector2(-250, -535)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall5" unique_id=2087222367]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall5" unique_id=1238699855]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall8" type="StaticBody2D" parent="Walls" unique_id=794759588]
+position = Vector2(-540, -535)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall8" unique_id=30048758]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall8" unique_id=851423008]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall9" type="StaticBody2D" parent="Walls" unique_id=1874221134]
+position = Vector2(-563, 558)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall9" unique_id=1485267207]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall9" unique_id=1824728860]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall10" type="StaticBody2D" parent="Walls" unique_id=1236110842]
+position = Vector2(-763, 558)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall10" unique_id=1653506253]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall10" unique_id=351822848]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall7" type="StaticBody2D" parent="Walls" unique_id=147110089]
+position = Vector2(-250, 66.99999)
+scale = Vector2(1, 4.185)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall7" unique_id=1482291324]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall7" unique_id=736437720]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall6" type="StaticBody2D" parent="Walls" unique_id=1161122606]
+position = Vector2(-250, 668)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall6" unique_id=1517930124]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall6" unique_id=654070339]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="Wall4" type="StaticBody2D" parent="Walls" unique_id=1416010089]
+position = Vector2(200, 556)
+scale = Vector2(1, 36)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Walls/Wall4" unique_id=928110961]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall4" unique_id=811161783]
+shape = SubResource("RectangleShape2D_iawv7")
+
+[node name="BreakbleWall" parent="Walls" unique_id=530737192 instance=ExtResource("1_7uqeo")]
+position = Vector2(200, 47)
+WallSize = Vector2(20, 300)
+
+[node name="WeirdWall" parent="Walls" unique_id=831643413 instance=ExtResource("3_24cag")]
+position = Vector2(-250, -75)
+WallSize = Vector2(20, 200)
+
+[node name="WeirdWall3" parent="Walls" unique_id=482450101 instance=ExtResource("3_24cag")]
+position = Vector2(-395, -219)
+WallSize = Vector2(270, 20)
+solid = false
+
+[node name="WeirdWall2" parent="Walls" unique_id=1261791461 instance=ExtResource("3_24cag")]
+position = Vector2(-250, 208)
+WallSize = Vector2(20, 200)
+solid = false
+
+[node name="Ball" parent="." unique_id=2074899867 instance=ExtResource("1_2lmpd")]
+position = Vector2(1142, 290)
+metadata/_edit_group_ = true
+
+[node name="Camera2D" type="Camera2D" parent="Ball" unique_id=166133307]
+zoom = Vector2(2, 2)
+limit_left = -1255
+limit_top = -360
+limit_right = 1255
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 11.0
+
+[node name="KillArea" type="Area2D" parent="." unique_id=771982659]
+script = ExtResource("2_4geer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillArea" unique_id=690469189]
+position = Vector2(0, 640)
+shape = SubResource("RectangleShape2D_eby0h")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="KillArea" unique_id=1833763082]
+position = Vector2(1377, 448)
+shape = SubResource("RectangleShape2D_4geer")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="KillArea" unique_id=1616841128]
+position = Vector2(-1374, 440)
+shape = SubResource("RectangleShape2D_4geer")
+
+[node name="Star" parent="." unique_id=1824288321 instance=ExtResource("8_g0ipg")]
+position = Vector2(-1171, 163)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1396094066]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=424802755]
+position = Vector2(-662.5, 357)
+shape = SubResource("RectangleShape2D_qv7cy")
+
+[node name="Diamonds" type="Node2D" parent="." unique_id=764574846]
+
+[node name="Diamond" parent="Diamonds" unique_id=1700755909 instance=ExtResource("3_kk363")]
+position = Vector2(774, 162)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond2" parent="Diamonds" unique_id=1762879738 instance=ExtResource("3_kk363")]
+position = Vector2(416, -146)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond3" parent="Diamonds" unique_id=1451984508 instance=ExtResource("3_kk363")]
+position = Vector2(50.000004, 190)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond5" parent="Diamonds" unique_id=1974144078 instance=ExtResource("3_kk363")]
+position = Vector2(50, 50.65)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond8" parent="Diamonds" unique_id=800688317 instance=ExtResource("3_kk363")]
+position = Vector2(-331, -73)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond7" parent="Diamonds" unique_id=21554844 instance=ExtResource("3_kk363")]
+position = Vector2(-454, 66)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond6" parent="Diamonds" unique_id=718199445 instance=ExtResource("3_kk363")]
+position = Vector2(-334, 223)
+scale = Vector2(1.4, 1.4)
+
+[node name="Diamond4" parent="Diamonds" unique_id=1239580430 instance=ExtResource("3_kk363")]
+position = Vector2(50, -73)
+scale = Vector2(1.4, 1.4)
+
+[node name="Doors" type="Node2D" parent="." unique_id=1123245646]
+
+[node name="Door2" parent="Doors" unique_id=1754361632 instance=ExtResource("2_brait")]
+position = Vector2(-540, 205)
+DoorSize = Vector2(20, 760)
+MovingOffist = Vector2(0, 1000)
+MovingTime = 3.0
+
+[node name="Door" parent="Doors" unique_id=767966415 instance=ExtResource("2_brait")]
+position = Vector2(1150, 353)
+DoorSize = Vector2(180, 20)
+MovingOffist = Vector2(-1812, 0)
+MovingTime = 10.0
+
+[node name="Levers" type="Node2D" parent="." unique_id=1626491230]
+
+[node name="Lever" parent="Levers" unique_id=72846865 instance=ExtResource("6_24cag")]
+position = Vector2(1234, 282)
+
+[node name="Lever2" parent="Levers" unique_id=1586010085 instance=ExtResource("6_24cag")]
+position = Vector2(-269, -276)
+
+[connection signal="body_entered" from="KillArea" to="KillArea" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Doors/Door" method="_on_area_2d_body_entered"]
+[connection signal="activated" from="Levers/Lever" to="Doors/Door" method="open"]
+[connection signal="activated" from="Levers/Lever2" to="Doors/Door2" method="open"]

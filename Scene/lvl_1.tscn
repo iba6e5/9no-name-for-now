@@ -157,6 +157,7 @@ color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 shape = SubResource("RectangleShape2D_eby0h")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=251462365]
+zoom = Vector2(2, 2)
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("2_a6i31")]
 position = Vector2(304, -152)

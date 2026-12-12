@@ -15,6 +15,7 @@ size = Vector2(187, 700.5)
 script = ExtResource("1_rh2xb")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1468067603]
+zoom = Vector2(2, 2)
 
 [node name="Walls" type="Node2D" parent="." unique_id=1153404828]
 

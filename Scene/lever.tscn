@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://5imv0fn14gad" path="res://Scripts/circle.gd" id="1_o5sqf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o5sqf"]
-size = Vector2(160, 148)
+size = Vector2(194, 148)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eby0h"]
 radius = 16.0
@@ -34,7 +34,7 @@ bg_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 script = ExtResource("1_dp7mf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1364817213]
-position = Vector2(-68, -2)
+position = Vector2(-102, -2)
 shape = SubResource("RectangleShape2D_o5sqf")
 
 [node name="stick" type="Line2D" parent="." unique_id=325333883]
