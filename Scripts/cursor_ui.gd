@@ -9,10 +9,10 @@ var SnapTween: Tween
 
 func _draw():
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		draw_circle(MainMousePos , 9 , Color("d2d2d2"))
+		draw_circle(MainMousePos , 7 , Color("d2d2d2"))
 		
 		if ShowBand == true:
-			draw_arc(SecMousePos, 6.0 , 0 , TAU, 24, Color("d2d2d2"), 4.0)
+			draw_arc(SecMousePos, 4.0 , 0 , TAU, 24, Color("d2d2d2"), 2.0)
 
 func _physics_process(_delta: float):
 	$DragingLine.clear_points()

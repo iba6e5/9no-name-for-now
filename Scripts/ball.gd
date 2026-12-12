@@ -8,7 +8,6 @@ var gravity = 1400
 var ValBounce = 0.56
 
 var draging = false
-var LeftShots: int
 var MaxPower = 700
 var ScalePower = 5
 var Power11 = false
@@ -18,8 +17,13 @@ var Shot11 = false
 
 var CursorPos = Vector2.ZERO
 var DragingOffest = Vector2.ZERO
+
+
+var LeftShots: int = 0
+
 func  _draw():
 	draw_circle(pos,radius,Color("d2d2d2"))
+	
 	if Power11 == true:
 		draw_arc(pos, radius + 6, 0, TAU, 24, Color("d2d2d2"), 5.0)
 
@@ -29,6 +33,8 @@ func _input(event: InputEvent) -> void:
 		if LeftShots > 0:
 			draging = true 
 			DragingOffest = Vector2.ZERO
+		
+			
 		
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -43,6 +49,8 @@ func _input(event: InputEvent) -> void:
 		if pull.length() > 10:
 			velocity = pull.limit_length(MaxPower)
 			
+			get_tree().call_group("WeirdWall" , "toggle")
+			
 			if Power11 == true and velocity.length() >= 875:
 				Shot11 = true
 				PowerOff()
@@ -51,6 +59,8 @@ func _input(event: InputEvent) -> void:
 				Shot11 = false
 				queue_redraw()
 			LeftShots -= 1
+	
+	
 	
 	if event.is_action_pressed("Restart"):
 		get_tree().reload_current_scene()
@@ -135,6 +145,16 @@ func _physics_process(delta: float) -> void:
 	else:
 		cam.offset = Vector2.ZERO
 		cam.zoom = cam.zoom.lerp(Vector2(1.0,1.0), 8 * delta )
+	
+	
+	if LeftShots <= 0:
+			modulate.a = 0.7
+			$CursorUI.modulate.a = 0.7
+	else:
+		modulate.a = 1.0
+		$CursorUI.modulate.a = 1.0
+
+
 
 func PowerActive():
 	Power11 = true

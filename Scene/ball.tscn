@@ -39,5 +39,6 @@ script = ExtResource("2_0auh2")
 
 [node name="DragingLine" type="Line2D" parent="CursorUI" unique_id=1976620017]
 use_parent_material = true
+width = 8.0
 width_curve = SubResource("Curve_eby0h")
 default_color = Color(0.8235294, 0.8235294, 0.8235294, 1)

@@ -6,6 +6,8 @@ extends AnimatableBody2D
 @export var MovingTime = 1.0
 
 var opening = false 
+var StartPos: Vector2
+
 
 func DoorUpdate():
 	$ColorRect.size = DoorSize
@@ -20,10 +22,18 @@ func open():
 	if opening == false:
 		opening = true
 		
-		create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(self, "position", position + MovingOffist, MovingTime)
+		create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(self, "position", StartPos + MovingOffist, MovingTime)
+
+func close():
+	if opening == true:
+		opening = false
+		
+		create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(self, "position", StartPos, MovingTime)
 
 func  _ready() -> void:
 	DoorUpdate()
+	
+	StartPos = position
 
 func _physics_process(delta: float):
 	if Engine.is_editor_hint():

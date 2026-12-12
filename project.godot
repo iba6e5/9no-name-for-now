@@ -29,6 +29,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 Ball=""
 BreakbleWall=""
+WeirdWall=""
 
 [input]
 

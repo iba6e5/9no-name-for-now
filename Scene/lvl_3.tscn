@@ -301,6 +301,7 @@ position = Vector2(-323, -309)
 
 [node name="Star" parent="." unique_id=1824288321 instance=ExtResource("5_1w57t")]
 position = Vector2(556, -250)
+NxtLvl = "uid://cpm4jko6e2ewx"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=249551827]
 

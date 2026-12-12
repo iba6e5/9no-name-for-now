@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b0pobfadggg67"]
+
+[ext_resource type="Script" uid="uid://budiefrag5ma1" path="res://Scripts/weird_wall.gd" id="1_w2yee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eby0h"]
+resource_local_to_scene = true
+
+[node name="WeirdWall" type="StaticBody2D" unique_id=831643413 groups=["WeirdWall"]]
+script = ExtResource("1_w2yee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1863417894]
+shape = SubResource("RectangleShape2D_eby0h")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=137023751]
+
+[node name="ColorRect" type="ColorRect" parent="Visuals" unique_id=1767348662]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(0.8235294, 0.8235294, 0.8235294, 1)
+
+[node name="DiamondHole" type="Polygon2D" parent="Visuals" unique_id=1643071660]
+color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+polygon = PackedVector2Array(8, 0, 0, -8, -8, 0, 0, 8)
